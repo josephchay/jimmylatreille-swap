@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GSAP Page Transition Demo — 100 Variants</title>
-  <meta name="description" content="100 Awwwards-level page transitions built with GSAP. Modular, interrupt-safe, fullscreen-ready. Zero frameworks.">
+  <title>GSAP Page Transition Demo — 140 Variants</title>
+  <meta name="description" content="140 Awwwards-level page transitions built with GSAP. Modular, interrupt-safe, fullscreen-ready. Zero frameworks.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@
         <p class="copy">Every card triggers a unique transition with a consistent API: <code>play</code>, <code>reverse</code>, <code>kill</code>.</p>
         <div class="preview-tags">
           <span>Full Page</span>
-          <span>100 Variants</span>
+          <span>140 Variants</span>
           <span>Zero Jank</span>
           <span>A11y Aware</span>
         </div>
@@ -110,7 +110,7 @@
         <div class="doc-header-meta">
           <span class="doc-badge">v2.0</span>
           <h2 class="doc-title">GSAP Transition Engine</h2>
-          <p class="doc-subtitle">Complete plugin reference — 100 Awwwards-grade transitions</p>
+          <p class="doc-subtitle">Complete plugin reference — 140 Awwwards-grade transitions</p>
         </div>
         <button class="doc-close" id="doc-close" aria-label="Close documentation">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -133,11 +133,11 @@
         <!-- ── OVERVIEW ─── -->
         <section class="doc-section is-active" id="doc-overview">
           <h3>What is this?</h3>
-          <p>A <strong>single-dependency</strong> page transition engine built on <strong>GSAP 3.13.0</strong>. It renders <strong>100 unique full-viewport animations</strong> — each one a GPU-accelerated, bidirectionally-stable timeline that can be played, reversed, and killed at any point.</p>
+          <p>A <strong>single-dependency</strong> page transition engine built on <strong>GSAP 3.13.0</strong>. It renders <strong>140 unique full-viewport animations</strong> — each one a GPU-accelerated, bidirectionally-stable timeline that can be played, reversed, and killed at any point.</p>
 
           <div class="doc-card-grid">
             <div class="doc-stat-card">
-              <span class="doc-stat-num">100</span>
+              <span class="doc-stat-num">140</span>
               <span class="doc-stat-label">Transition Variants</span>
             </div>
             <div class="doc-stat-card">
@@ -198,7 +198,7 @@ ctrl.kill();</code></pre>
             <thead><tr><th>Param</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
             <tbody>
               <tr><td><code>container</code></td><td>HTMLElement</td><td>Yes</td><td>The element that hosts the transition layers. Usually the full-screen preview stage.</td></tr>
-              <tr><td><code>options.id</code></td><td>Number</td><td>No (defaults to 1)</td><td>Transition index from 1–100. Selects the animation variant.</td></tr>
+              <tr><td><code>options.id</code></td><td>Number</td><td>No (defaults to 1)</td><td>Transition index from 1–140. Selects the animation variant.</td></tr>
             </tbody>
           </table>
 
@@ -231,7 +231,7 @@ setTimeout(() => ctrl.reverse(), 500);</code></pre>
 
         <!-- ── TRANSITIONS ─── -->
         <section class="doc-section" id="doc-transitions">
-          <h3>All 100 Transition Variants</h3>
+          <h3>All 140 Transition Variants</h3>
           <p>Each variant has a unique visual signature. The <code>id</code> is what you pass to <code>createTransition</code>.</p>
 
           <div class="doc-transition-grid">
@@ -338,6 +338,46 @@ setTimeout(() => ctrl.reverse(), 500);</code></pre>
             <div class="doc-t-row"><span>98</span><span>Night Drive</span><span>horizontal streak</span></div>
             <div class="doc-t-row"><span>99</span><span>Bloom Rings</span><span>neon rings + iris</span></div>
             <div class="doc-t-row"><span>100</span><span>Apotheosis</span><span>16-stripe 3D + spiral</span></div>
+            <div class="doc-t-row"><span>101</span><span>Clock Wipe</span><span>clockwise hand sweep (polygon fan)</span></div>
+            <div class="doc-t-row"><span>102</span><span>Stairway</span><span>stair-edged panel climbs the screen</span></div>
+            <div class="doc-t-row"><span>103</span><span>Feather Wipe</span><span>soft-edge gradient-mask wipe + green feather</span></div>
+            <div class="doc-t-row"><span>104</span><span>Soft Iris</span><span>feathered radial bloom + halo</span></div>
+            <div class="doc-t-row"><span>105</span><span>Raindrops</span><span>9 ripple discs with expanding rings</span></div>
+            <div class="doc-t-row"><span>106</span><span>Pinwheel</span><span>8 clockwise wedge blades, 2-tone</span></div>
+            <div class="doc-t-row"><span>107</span><span>Aperture</span><span>6-blade hexagonal iris + outline, twist</span></div>
+            <div class="doc-t-row"><span>108</span><span>Jaws</span><span>interlocking zig-zag jaws + green lining</span></div>
+            <div class="doc-t-row"><span>109</span><span>CRT Off</span><span>squeeze to line, dot, power-on</span></div>
+            <div class="doc-t-row"><span>110</span><span>Equalizer</span><span>20 bouncing level bars, green to black</span></div>
+            <div class="doc-t-row"><span>111</span><span>Gooey Blobs</span><span>45 circles merged by SVG goo filter</span></div>
+            <div class="doc-t-row"><span>112</span><span>Liquid Drip</span><span>13 gooey columns fall and drain</span></div>
+            <div class="doc-t-row"><span>113</span><span>Spiral Grid</span><span>6×10 tiles fill in a spiral</span></div>
+            <div class="doc-t-row"><span>114</span><span>Serpentine</span><span>8×12 tiles snake row by row</span></div>
+            <div class="doc-t-row"><span>115</span><span>Honeycomb</span><span>hexagon tiles bloom from centre</span></div>
+            <div class="doc-t-row"><span>116</span><span>Preloader</span><span>panel + 0–100 counter + progress line</span></div>
+            <div class="doc-t-row"><span>117</span><span>Marquee</span><span>two rows of giant scrolling type</span></div>
+            <div class="doc-t-row"><span>118</span><span>Theatre Curtains</span><span>pleated curtains drawn and gathered</span></div>
+            <div class="doc-t-row"><span>119</span><span>Chevron Rush</span><span>arrow-shaped edge + green lead</span></div>
+            <div class="doc-t-row"><span>120</span><span>Supernova</span><span>core, spinning rays, iris, flash</span></div>
+            <div class="doc-t-row"><span>121</span><span>Bayer Dither</span><span>16×9 grid dissolves in Bayer-matrix order</span></div>
+            <div class="doc-t-row"><span>122</span><span>Halftone</span><span>20×12 dots swell in a diagonal wave</span></div>
+            <div class="doc-t-row"><span>123</span><span>Low Poly</span><span>triangle lattice pops in at random</span></div>
+            <div class="doc-t-row"><span>124</span><span>Hand Fan</span><span>9 blades fan out around a bottom pivot</span></div>
+            <div class="doc-t-row"><span>125</span><span>Zipper</span><span>zig-zag teeth zip shut behind a slider</span></div>
+            <div class="doc-t-row"><span>126</span><span>Card Deal</span><span>6 tilted cards dealt in, then flicked off</span></div>
+            <div class="doc-t-row"><span>127</span><span>Terminal Boot</span><span>typed shell lines on a scan-lined panel</span></div>
+            <div class="doc-t-row"><span>128</span><span>Countdown</span><span>film-leader 3-2-1 with radar sweep</span></div>
+            <div class="doc-t-row"><span>129</span><span>Water Rise</span><span>two rolling wave surfaces rise and drain</span></div>
+            <div class="doc-t-row"><span>130</span><span>Brick Wall</span><span>running-bond bricks slide in by course</span></div>
+            <div class="doc-t-row"><span>131</span><span>Mondrian</span><span>8 colour blocks wipe in from set edges</span></div>
+            <div class="doc-t-row"><span>132</span><span>Letter Columns</span><span>one giant letter per rising column</span></div>
+            <div class="doc-t-row"><span>133</span><span>Barcode Scan</span><span>scan line draws a barcode, then erases it</span></div>
+            <div class="doc-t-row"><span>134</span><span>Bounce Ball</span><span>ball bounces, ring pops, iris from impact</span></div>
+            <div class="doc-t-row"><span>135</span><span>Frame Draw</span><span>6 nested frames stroke-drawn, then filled</span></div>
+            <div class="doc-t-row"><span>136</span><span>Star Wipe</span><span>spinning star iris with green rim</span></div>
+            <div class="doc-t-row"><span>137</span><span>Elevator</span><span>metal doors close, floor counter, ding</span></div>
+            <div class="doc-t-row"><span>138</span><span>Ribbons</span><span>3 sine ribbons draw, swell, cover</span></div>
+            <div class="doc-t-row"><span>139</span><span>Lightning</span><span>3 bolts, double flash, snap to black</span></div>
+            <div class="doc-t-row"><span>140</span><span>Fireworks</span><span>5 rocket bursts, iris, white flash</span></div>
           </div>
         </section>
 
@@ -379,6 +419,7 @@ setTimeout(() => ctrl.reverse(), 500);</code></pre>
               <tr><td><code>direction</code></td><td>String</td><td><code>"row"</code></td><td><code>"row"</code> for vertical stripes, <code>"column"</code> for horizontal stripes.</td></tr>
             </tbody>
           </table>
+          <p>Transitions T101–T140 use a few more internal helpers in the same spirit: <code>makeCover()</code> (a full-viewport cover layer), <code>makeHoneycomb()</code> and <code>makeTriangles()</code> (hexagon and triangle tiles), <code>makeGooFilter()</code> (an SVG &ldquo;gooey&rdquo; metaball filter), <code>setSoftMask()</code> (feathered gradient masks), the grid orderings <code>spiralOrder()</code> and <code>serpentineOrder()</code>, and the seeded <code>makeRng()</code> so &ldquo;random&rdquo; layouts are identical on every run. Everything they inject is registered in <code>cleanups[]</code> and removed by <code>kill()</code> as well. A cover that <em>stays</em> on screen when <code>play()</code> finishes must sit beneath the page content (<code>z-index</code> &le; 5, like <code>.layer-mask</code>) so the new text remains visible.</p>
         </section>
 
         <!-- ── UI ─── -->
@@ -386,7 +427,7 @@ setTimeout(() => ctrl.reverse(), 500);</code></pre>
           <h3>UI Controls</h3>
 
           <h4>Select a Transition Button</h4>
-          <p>The circular button on the <strong>right side of the screen</strong> opens the transition carousel overlay. It shows all 100 transitions as scrollable cards.</p>
+          <p>The circular button on the <strong>right side of the screen</strong> opens the transition carousel overlay. It shows all 140 transitions as scrollable cards.</p>
           <ul class="doc-list">
             <li>Click a card to select and immediately <strong>play</strong> that transition.</li>
             <li>Click the same active card again to <strong>reverse</strong> the animation.</li>

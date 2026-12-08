@@ -6,7 +6,7 @@ const transitionEngineMain = window.PageTransitions;
 const transitionFactoryMain = transitionEngineMain && transitionEngineMain.createTransition;
 
 // ── Constants ────────────────────────────────────────────────
-const TOTAL = 100;
+const TOTAL = 140;
 
 /** Human-readable name shown in the label for each transition */
 const NAMES = [
@@ -110,6 +110,46 @@ const NAMES = [
   "Night Drive",       // 98
   "Bloom Rings",       // 99
   "Apotheosis",        // 100
+  "Clock Wipe",        // 101
+  "Stairway",          // 102
+  "Feather Wipe",      // 103
+  "Soft Iris",         // 104
+  "Raindrops",         // 105
+  "Pinwheel",          // 106
+  "Aperture",          // 107
+  "Jaws",              // 108
+  "CRT Off",           // 109
+  "Equalizer",         // 110
+  "Gooey Blobs",       // 111
+  "Liquid Drip",       // 112
+  "Spiral Grid",       // 113
+  "Serpentine",        // 114
+  "Honeycomb",         // 115
+  "Preloader",         // 116
+  "Marquee",           // 117
+  "Theatre Curtains",  // 118
+  "Chevron Rush",      // 119
+  "Supernova",         // 120
+  "Bayer Dither",      // 121
+  "Halftone",          // 122
+  "Low Poly",          // 123
+  "Hand Fan",          // 124
+  "Zipper",            // 125
+  "Card Deal",         // 126
+  "Terminal Boot",     // 127
+  "Countdown",         // 128
+  "Water Rise",        // 129
+  "Brick Wall",        // 130
+  "Mondrian",          // 131
+  "Letter Columns",    // 132
+  "Barcode Scan",      // 133
+  "Bounce Ball",       // 134
+  "Frame Draw",        // 135
+  "Star Wipe",         // 136
+  "Elevator",          // 137
+  "Ribbons",           // 138
+  "Lightning",         // 139
+  "Fireworks",         // 140
 ];
 
 // ── DOM refs ─────────────────────────────────────────────────

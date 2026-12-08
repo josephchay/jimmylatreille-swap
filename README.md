@@ -10,7 +10,7 @@
 
 # GSAP Page Transition Engine
 
-> **100 Awwwards-grade, GPU-accelerated full-viewport page transitions** — built with pure JavaScript and GSAP 3. One dependency (GSAP). Fully bidirectional. Interrupt-safe.
+> **140 Awwwards-grade, GPU-accelerated full-viewport page transitions** — built with pure JavaScript and GSAP 3. One dependency (GSAP). Fully bidirectional. Interrupt-safe.
 
 ---
 
@@ -64,7 +64,7 @@ npx serve .
 
 | Feature | Detail |
 |---|---|
-| **100 unique variants** | Every conceivable transition style: wipes, irises, stripes, 3D flips, glitch, polygon morphs, elastic physics |
+| **140 unique variants** | Every conceivable transition style: wipes, irises, stripes, 3D flips, glitch, polygon morphs, elastic physics, soft-edge masks, gooey metaballs, hex and triangle tiling, ordered-dither and halftone dissolves, SVG stroke drawing, typographic and UI-metaphor covers (terminal, countdown, elevator), particle fireworks |
 | **GPU-accelerated** | `force3D: true` on every timeline. Uses CSS `transform`, `clip-path`, and `filter` — nothing that triggers layout |
 | **Bidirectional** | Every transition plays perfectly in both directions: `play()` and `reverse()` |
 | **Interrupt-safe** | Call `reverse()` mid-`play()` — the animation reverses smoothly from wherever the playhead is |
@@ -120,7 +120,7 @@ swap/
     ├── text-anim.js             # Legacy text animation helpers (not loaded by index.html)
     │
     └── transitions/
-        ├── create-transition.js # ⭐ Core engine — all 100 transitions live here
+        ├── create-transition.js # ⭐ Core engine — all 140 transitions live here
         └── utils.js             # Shared DOM/GSAP utility helpers
 ```
 
@@ -202,7 +202,7 @@ The factory function. Builds the GSAP timeline for the selected variant and retu
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `container` | `HTMLElement` | ✅ | The element that hosts the 4 transition layers. Usually the full-screen stage. |
-| `options.id` | `Number` | ❌ (defaults to `1`) | Transition index `1–100`. Selects the animation variant. See [Transition Variants](#transition-variants). |
+| `options.id` | `Number` | ❌ (defaults to `1`) | Transition index `1–140`. Selects the animation variant. See [Transition Variants](#transition-variants). |
 
 #### Returns
 
@@ -298,7 +298,7 @@ function toggle() {
 These details come straight from `create-transition.js` and `utils.js`:
 
 - **`id` must be a number.** The variant is selected with a strict `switch (id)`, so `{ id: "12" }` matches nothing. Convert strings first: `{ id: Number(value) }`.
-- **Unknown IDs fail silently.** An `id` outside `1–100` (or `0`, since the default only applies to `null`/`undefined`) produces an empty timeline: `play()` and `reverse()` do nothing and no error is thrown.
+- **Unknown IDs fail silently.** An `id` outside `1–140` (or `0`, since the default only applies to `null`/`undefined`) produces an empty timeline: `play()` and `reverse()` do nothing and no error is thrown.
 - **`.layer-bg` and `.layer-mask` are mandatory.** If either is missing inside `container`, `createTransition()` throws `createTransition: .layer-bg or .layer-mask not found inside container.`
 - **Content is collected at creation time.** `createTransition()` grabs `.preview-content > *` and `.preview-tags span` inside the container when it is called. Elements added later are not animated, so swap your content **before** creating the controller.
 - **Every call resets the stage.** `createTransition()` kills any running tweens on the layers and content, then resets them to a neutral base state with `gsap.set()`.
@@ -413,6 +413,46 @@ Pass the `id` to `createTransition()` to select a variant.
 | 98 | Night Drive | fast horizontal streak |
 | 99 | Bloom Rings | expanding neon rings + iris |
 | 100 | Apotheosis | 16-stripe 3D + spiral + blur depth |
+| 101 | Clock Wipe | clockwise hand sweep (polygon fan) |
+| 102 | Stairway | stair-edged panel climbs the screen |
+| 103 | Feather Wipe | soft-edge gradient-mask wipe + green feather |
+| 104 | Soft Iris | feathered radial bloom + halo |
+| 105 | Raindrops | 9 ripple discs with expanding rings |
+| 106 | Pinwheel | 8 clockwise wedge blades, 2-tone |
+| 107 | Aperture | 6-blade hexagonal iris + outline, twist |
+| 108 | Jaws | interlocking zig-zag jaws + green lining |
+| 109 | CRT Off | squeeze to line, dot, power-on |
+| 110 | Equalizer | 20 bouncing level bars, green to black |
+| 111 | Gooey Blobs | 45 circles merged by SVG goo filter |
+| 112 | Liquid Drip | 13 gooey columns fall and drain |
+| 113 | Spiral Grid | 6×10 tiles fill in a spiral |
+| 114 | Serpentine | 8×12 tiles snake row by row |
+| 115 | Honeycomb | hexagon tiles bloom from centre |
+| 116 | Preloader | panel + 0–100 counter + progress line |
+| 117 | Marquee | two rows of giant scrolling type |
+| 118 | Theatre Curtains | pleated curtains drawn and gathered |
+| 119 | Chevron Rush | arrow-shaped edge + green lead |
+| 120 | Supernova | core, spinning rays, iris, flash |
+| 121 | Bayer Dither | 16×9 grid dissolves in Bayer-matrix order |
+| 122 | Halftone | 20×12 dots swell in a diagonal wave |
+| 123 | Low Poly | triangle lattice pops in at random |
+| 124 | Hand Fan | 9 blades fan out around a bottom pivot |
+| 125 | Zipper | zig-zag teeth zip shut behind a slider |
+| 126 | Card Deal | 6 tilted cards dealt in, then flicked off |
+| 127 | Terminal Boot | typed shell lines on a scan-lined panel |
+| 128 | Countdown | film-leader 3-2-1 with radar sweep |
+| 129 | Water Rise | two rolling wave surfaces rise and drain |
+| 130 | Brick Wall | running-bond bricks slide in by course |
+| 131 | Mondrian | 8 colour blocks wipe in from set edges |
+| 132 | Letter Columns | one giant letter per rising column |
+| 133 | Barcode Scan | scan line draws a barcode, then erases it |
+| 134 | Bounce Ball | ball bounces, ring pops, iris from impact |
+| 135 | Frame Draw | 6 nested frames stroke-drawn, then filled |
+| 136 | Star Wipe | spinning star iris with green rim |
+| 137 | Elevator | metal doors close, floor counter, ding |
+| 138 | Ribbons | 3 sine ribbons draw, swell, cover |
+| 139 | Lightning | 3 bolts, double flash, snap to black |
+| 140 | Fireworks | 5 rocket bursts, iris, white flash |
 
 ---
 
@@ -473,8 +513,8 @@ All visual colours are driven by CSS custom properties. Edit the `:root` block i
 3. Add a new `case N:` block following the existing pattern:
 
 ```js
-// ── 101 · My Custom Transition ────────────────────────────
-case 101: {
+// ── 141 · My Custom Transition ────────────────────────────
+case 141: {
   // Optional: create stripe DOM
   const { wrap, stripes } = makeStripes(container, 8);
   cleanups.push(() => { if(wrap.parentNode) container.removeChild(wrap); });
@@ -496,13 +536,13 @@ case 101: {
 4. Increment `TOTAL` in `js/main.js`:
 
 ```js
-const TOTAL = 101; // was 100
+const TOTAL = 141; // was 140
 ```
 
 5. Add the name to the `NAMES` array:
 
 ```js
-"My Custom Transition", // 101
+"My Custom Transition", // 141
 ```
 
 #### Key helpers available inside `buildTimeline()`
@@ -514,6 +554,14 @@ const TOTAL = 101; // was 100
 | `makeStripes` | `(container, count, color, direction) => { wrap, stripes }` | Generates a flex stripe overlay and returns GSAP-targetable elements. `direction`: `"row"` → vertical stripes side-by-side, `"column"` → horizontal stripes stacked. |
 | `makeGrid` | `(container, rows, cols, color) => { wrap, cells }` | Generates a `rows × cols` grid overlay (cells in row-major order) and returns GSAP-targetable elements. |
 | `wavePoly` | `(front, amp = 9, teeth = 8) => "polygon(...)"` | Builds a sine-wave `polygon()` string for liquid wave wipes. Coordinates are rounded to integers so GSAP can interpolate them smoothly. |
+| `makeCover` | `(container, color = "#030409", extra = {}) => HTMLElement` | Appends a full-viewport, pointer-transparent layer (`z-index: 10`, above the page content). `extra` overrides inline styles, e.g. `{ zIndex: "5" }` or `{ clipPath: "..." }`. |
+| `makeRng` | `(seed = 1) => () => number` | Deterministic PRNG (mulberry32) returning `0…1`. Use it instead of `Math.random()` so "random" layouts are identical on every run. |
+| `spiralOrder` / `serpentineOrder` | `(rows, cols) => number[]` | Cell indices of a `makeGrid()` grid in clockwise-spiral (outside → in) or row-by-row snake order. Invert with `rankOf(order)` to get each cell's position for stagger maths. |
+| `makeHoneycomb` | `(container, minTile = 110, color) => { wrap, tiles, dist }` | Pointy-top hexagon tiles covering the container. `dist[i]` is each tile's distance from the centre, normalised `0…1`, for centre-out / edge-in staggers. |
+| `makeTriangles` | `(container, rng, minTile = 120, tones = ["#030409"]) => { wrap, tris, ups }` | Triangles tiling the container, alternating up / down, each given a tone from `tones` via the seeded `rng`. `ups[i]` says whether tile *i* points up (set its `transformOrigin` to the centroid). |
+| `makeGooFilter` | `(container, blur = 12) => { css, remove }` | Injects an inline SVG "gooey" (blur + alpha contrast) filter. Apply with `el.style.filter = goo.css`; call `goo.remove()` in `cleanups[]`. |
+| `setSoftMask` | `(el, gradient) => void` | Sets a gradient as `mask-image` (with the `-webkit-` prefix too) for feathered edges. Animate a CSS custom property inside the gradient (see T103, T104). |
+| `clockVertices` / `clockPoly` | `(aspectRatio) => verts`, `(verts, a) => "polygon(...)"` | Geometry for T101: perimeter vertices of the viewport, and a constant-point-count polygon for a clock hand that has swept `a` (`0…1`) of a full turn. |
 
 #### Important rules for bidirectional stability
 
@@ -522,6 +570,9 @@ const TOTAL = 101; // was 100
 - ✅ **Use `fromTo()`** instead of chained `from()` → `to()` for reliable reverse
 - ✅ **Push to `cleanups[]`** for any DOM you inject
 - ✅ **Set initial states with `gsap.set()` before building the timeline** — never after tweens are added, or reverse will break
+- ✅ **A cover that stays on screen when `play()` ends must sit under the page content** (`z-index` ≤ 5, like `.layer-mask`), or the new text is hidden. Covers that leave again (stripes) can use `z-index: 10`
+- ✅ **Drive stroke-sensitive SVG from a proxy tween, not a CSS `scale`** — `vector-effect: non-scaling-stroke` ignores transforms on the outer `<svg>`, so a CSS-scaled outline gets a huge stroke (see T107)
+- ✅ **For stroke draw-on (`stroke-dashoffset`) use `pathLength="1"` and a pixel `viewBox`** — `vector-effect: non-scaling-stroke` makes dashes screen-pixel based and defeats `pathLength`, leaving the shape half-drawn at t = 0 (see T135, T139)
 
 ---
 
@@ -625,7 +676,7 @@ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
 ### Transition Carousel (Right Side Button)
 
-The pill-shaped **"Select a transition"** button on the right side of the screen opens a horizontal carousel overlay showing all 100 transitions as scrollable cards.
+The pill-shaped **"Select a transition"** button on the right side of the screen opens a horizontal carousel overlay showing all 140 transitions as scrollable cards.
 
 - **Select:** Click any card → immediately plays that transition
 - **Toggle:** Click the active card again → reverses the animation
@@ -664,8 +715,8 @@ The file-stack icon button opens the in-app documentation lightbox — a tabbed 
 - **`will-change: transform, opacity, clip-path`** is set on all layer elements in CSS to pre-promote them to their own compositor layers.
 - **`contain: layout style paint`** and **`isolation: isolate`** are set on the stage container to create a strict paint boundary, preventing unnecessary repaints of surrounding content.
 - **`backface-visibility: hidden`** prevents blurry sub-pixel rendering on 3D transforms in Safari.
-- Transitions that use `filter: blur()` are the most expensive: T31, T50, T59, T69, T80, T86, T94 and T100. Use them sparingly on mobile.
-- Grid-based variants inject many nodes at once (for example T74 Checkerboard creates an 8×8 grid of 64 cells, T52 Pixel Storm 48 cells). They are removed on `kill()`, so always kill the previous controller.
+- Transitions that use `filter: blur()` are the most expensive: T31, T50, T59, T69, T80, T86, T94 and T100. T111 and T112 apply an SVG goo filter (blur + contrast) to a full-viewport layer, so treat them like the blur-based ones; T103 and T104 repaint a gradient mask every frame, and T139 puts a `drop-shadow` filter on a full-viewport SVG. Use all of these sparingly on mobile.
+- Grid-based variants inject many nodes at once (for example T74 Checkerboard creates an 8×8 grid of 64 cells, T52 Pixel Storm 48 cells, T115 Honeycomb 49–113 hexagon tiles depending on the viewport, T122 Halftone 240 dots, T123 Low Poly roughly 150 triangles, T140 Fireworks about 180 sparks). They are removed on `kill()`, so always kill the previous controller.
 - The demo's film-grain background (`js/noise.js`) redraws a full-viewport `ImageData` on the CPU 24 times per second. It is decorative only; remove the `<canvas id="noise-bg">` and the `noise.js` script if you do not need it.
 
 ---
@@ -681,6 +732,8 @@ The file-stack icon button opens the in-app documentation lightbox — a tabbed 
 | Mobile Chrome / Safari | ✅ Full (tested on iOS 16+) |
 
 > **Note:** Layer colours use plain hex values and CSS custom properties (`.layer-accent` is `var(--primary-color)` at `opacity: 0.85`), so no modern colour functions are required.
+>
+> **T103 / T104** rely on gradient `mask-image` (set with and without the `-webkit-` prefix), **T111 / T112** on SVG filters via `filter: url(#…)`, and **T120 / T128** on `conic-gradient`; all are available across the matrix above. An engine that ignored the SVG filter would still show a correct cover — the shapes just would not merge.
 
 ---
 
@@ -759,6 +812,8 @@ Derived from the git history (newest first).
 
 | Date | Change |
 |---|---|
+| 2026-12-01 | Added 20 more transitions (121–140): Bayer dither, halftone, low poly, hand fan, zipper, card deal, terminal boot, countdown, water rise, brick wall, Mondrian, letter columns, barcode scan, bounce ball, frame draw, star wipe, elevator, ribbons, lightning and a fireworks finale; new helper `makeTriangles`; demo UI and docs updated for 140 transitions. |
+| 2026-12-01 | Added 20 new transitions (101–120): clock wipe, stairway, soft-edge masks, raindrops, pinwheel, aperture, jaws, CRT off, equalizer, gooey blobs, liquid drip, spiral/serpentine grids, honeycomb, preloader, marquee, theatre curtains, chevron rush and a supernova finale; new internal helpers (`makeCover`, `makeRng`, `makeHoneycomb`, `makeGooFilter`, `setSoftMask`, …); demo UI and docs updated for 120 transitions. |
 | 2026-10-01 | Fixed `README.md`, `index.html` and `create-transition.js`, which had been committed as raw base64 and broke the site (PR #1). |
 | 2026-10-01 | Live demo link added to the README; transition docs refreshed. |
 | 2026-10-01 | Fixed leftover cover panels on T45, T56, T65, T73, T75, T77 and T96 by making exit distances clear the viewport. |
